@@ -19,11 +19,12 @@ change, a TUI visual pass (see CLAUDE.md). Commit per phase.
 - Fasting screen with a live-updating 1s timer + history table; live
   dashboard fast card. **17/17 passing.**
 
-## Phase 3 — Alcohol moderation
+## Phase 3 — Alcohol moderation ✅
 
-- `alcohol.py`: log drinks in standard-drink units, rolling 7-day total vs
-  weekly cap, dry-day streak, over/under-cap status.
-- Alcohol screen + quick log; dashboard alcohol card.
+- `alcohol.py`: log drinks in standard-drink units (presets + custom), rolling
+  7-day total vs weekly cap, dry-day streak, over/under-cap status.
+- Alcohol screen + inline log + history; live dashboard alcohol card.
+  **25/25 passing.**
 
 ## Phase 4 — Tasks
 

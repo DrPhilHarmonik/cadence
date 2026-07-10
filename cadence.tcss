@@ -62,13 +62,16 @@ Label {
 }
 
 /* ---- Detail screens ---- */
-#fasting {
+#fasting,
+#alcohol {
     padding: 1 3;
     height: 1fr;
 }
 
 #fast-title,
-#fast-history-title {
+#fast-history-title,
+#alc-title,
+#alc-history-title {
     text-style: bold;
     margin: 1 0 0 0;
 }
@@ -80,18 +83,28 @@ Label {
     margin-bottom: 1;
 }
 
-#fast-status-msg {
+#alc-summary {
+    padding: 1 2;
+    background: #16213e;
+    border: solid #f78c6c;
+    margin-bottom: 1;
+}
+
+#fast-status-msg,
+#alc-status-msg {
     min-height: 1;
     margin: 1 0;
 }
 
-#fast-history {
+#fast-history,
+#alc-history {
     height: auto;
     max-height: 16;
     background: #16213e;
     border: solid #0f3460;
 }
 
-#custom-hours {
+#custom-hours,
+#custom-units {
     width: 20;
 }

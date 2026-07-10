@@ -11,6 +11,7 @@ from textual.containers import Container
 from textual.screen import Screen
 
 import fasting
+import alcohol
 import models
 from screens.common import PALETTE, ACCENT
 
@@ -40,11 +41,23 @@ def _fasting_body() -> str:
     return f"{active['protocol']}  {elapsed}\n{second}  ·  {status['percent']:.0f}%"
 
 
+def _alcohol_body() -> str:
+    status = alcohol.weekly_status()
+    streak = alcohol.dry_streak()
+    standing = "over cap" if status["over"] else f"{status['remaining']:g} left"
+    color = PALETTE["alcohol"] if status["over"] else PALETTE["tasks"]
+    return (
+        f"7d: {status['total']:g}/{status['cap']:g}  [{color}]{standing}[/]\n"
+        f"[dim]Dry streak: {streak}d[/]"
+    )
+
+
 def _card_body(key: str) -> str:
     if key == "fasting":
         return _fasting_body()
+    if key == "alcohol":
+        return _alcohol_body()
     return {
-        "alcohol": "This week: --",
         "tasks": "Nothing due",
         "calendar": "Not synced",
         "journal": "No recent entries",
@@ -55,7 +68,7 @@ def _card_body(key: str) -> str:
 class Dashboard(Screen):
     BINDINGS = [
         Binding("f", "fasting", "Fasting"),
-        Binding("a", "noop", "Alcohol"),
+        Binding("a", "alcohol", "Alcohol"),
         Binding("t", "noop", "Tasks"),
         Binding("c", "noop", "Calendar"),
         Binding("s", "noop", "Settings"),
@@ -98,6 +111,10 @@ class Dashboard(Screen):
     def action_fasting(self) -> None:
         from screens.fasting import FastingScreen
         self.app.push_screen(FastingScreen())
+
+    def action_alcohol(self) -> None:
+        from screens.alcohol import AlcoholScreen
+        self.app.push_screen(AlcoholScreen())
 
     def action_noop(self) -> None:
         """Placeholder until detail screens land in later phases."""
