@@ -18,6 +18,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="cadence", description="Calendar / task / habit tracker")
     sub = parser.add_subparsers(dest="command")
     sub.add_parser("tui", help="Launch the TUI (default when no command given)")
+    sub.add_parser("auth", help="Authorize Google Calendar (opens a browser once)")
+    sync = sub.add_parser("sync", help="Pull upcoming Google Calendar events into the local cache")
+    sync.add_argument("--days", type=int, default=None, help="Sync window in days")
     return parser
 
 
@@ -27,8 +30,28 @@ def run_cli(args: argparse.Namespace) -> int:
         db.init_db()
         main()
         return 0
-    # Unknown command: argparse already errored for truly invalid input;
-    # this guards any command wired but not yet handled.
+
+    if args.command == "auth":
+        import gcal
+        try:
+            creds = gcal.authenticate(interactive=True)
+        except FileNotFoundError as exc:
+            print(exc, file=sys.stderr)
+            return 1
+        print("Authorized." if creds else "Authorization failed.")
+        return 0 if creds else 1
+
+    if args.command == "sync":
+        import gcal
+        db.init_db()
+        try:
+            count = gcal.pull_events(days=args.days)
+        except (RuntimeError, FileNotFoundError) as exc:
+            print(exc, file=sys.stderr)
+            return 1
+        print(f"Synced {count} event(s).")
+        return 0
+
     print(f"Unknown command: {args.command}", file=sys.stderr)
     return 2
 

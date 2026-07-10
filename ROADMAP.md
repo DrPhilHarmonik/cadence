@@ -41,11 +41,13 @@ change, a TUI visual pass (see CLAUDE.md). Commit per phase.
   toggle `journal_autolog`); Journal screen + dashboard card. Tests globally
   block real jrnl writes via `CADENCE_JOURNAL_DISABLED`. **42/42 passing.**
 
-## Phase 6 — Google Calendar sync
+## Phase 6 — Google Calendar sync ✅
 
-- `gcal.py`: OAuth (`cadence auth`), pull events into `cal_events`, push
-  fasts/tasks as events with id-based update/delete.
-- Calendar screen + merged dashboard agenda.
+- `gcal.py`: own OAuth (`cadence auth`), pull events into `cal_events` cache
+  (paginated, per-calendar replace), push tasks (all-day) / fasts (timed) as
+  events with id-based insert-or-update. Corrupt token reads as unauthorized.
+- `agenda()` merges cached events + due tasks; Calendar screen (sync / push /
+  reload), `cadence sync` CLI, dashboard agenda card. **51/51 passing.**
 
 ## Phase 7 — Polish
 

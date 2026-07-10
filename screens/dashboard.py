@@ -14,6 +14,7 @@ import fasting
 import alcohol
 import tasks as tasks_mod
 import journal
+import gcal
 import models
 from screens.common import PALETTE, ACCENT
 
@@ -76,6 +77,19 @@ def _journal_body() -> str:
     return f"{len(entries)} in last 7d\n{last}"
 
 
+def _calendar_body() -> str:
+    if not gcal.credentials_present():
+        return "Not set up\n[dim]press c[/]"
+    items = gcal.agenda(days=7)
+    if not items:
+        return "Nothing upcoming\n[dim]press c to sync[/]"
+    top = items[0]
+    label = top["label"]
+    if len(label) > 20:
+        label = label[:19] + "…"
+    return f"Next: {gcal.format_when(top)}\n{label}"
+
+
 def _card_body(key: str) -> str:
     if key == "fasting":
         return _fasting_body()
@@ -85,8 +99,9 @@ def _card_body(key: str) -> str:
         return _tasks_body()
     if key == "journal":
         return _journal_body()
+    if key == "calendar":
+        return _calendar_body()
     return {
-        "calendar": "Not synced",
         "settings": "Goals & sync",
     }[key]
 
@@ -96,7 +111,7 @@ class Dashboard(Screen):
         Binding("f", "fasting", "Fasting"),
         Binding("a", "alcohol", "Alcohol"),
         Binding("t", "tasks", "Tasks"),
-        Binding("c", "noop", "Calendar"),
+        Binding("c", "calendar", "Calendar"),
         Binding("j", "journal", "Journal"),
         Binding("s", "noop", "Settings"),
     ]
@@ -150,6 +165,10 @@ class Dashboard(Screen):
     def action_journal(self) -> None:
         from screens.journal import JournalScreen
         self.app.push_screen(JournalScreen())
+
+    def action_calendar(self) -> None:
+        from screens.calendar import CalendarScreen
+        self.app.push_screen(CalendarScreen())
 
     def action_noop(self) -> None:
         """Placeholder until detail screens land in later phases."""

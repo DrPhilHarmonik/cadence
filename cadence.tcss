@@ -65,7 +65,8 @@ Label {
 #fasting,
 #alcohol,
 #tasks,
-#journal {
+#journal,
+#calendar {
     padding: 1 3;
     height: 1fr;
 }
@@ -75,19 +76,22 @@ Label {
 #alc-title,
 #alc-history-title,
 #task-title,
-#jrnl-title {
+#jrnl-title,
+#cal-title {
     text-style: bold;
     margin: 1 0 0 0;
 }
 
 #task-table,
-#jrnl-table {
+#jrnl-table,
+#cal-table {
     height: 1fr;
     background: #16213e;
     border: solid #0f3460;
 }
 
-#jrnl-status-msg {
+#jrnl-status-msg,
+#cal-status-msg {
     min-height: 1;
     margin: 1 0;
 }
