@@ -15,6 +15,14 @@ PALETTE = {
 ACCENT = "#c792ea"
 
 
+def text_bar(percent: float, width: int = 30, color: str = ACCENT) -> str:
+    """A rich-markup progress bar, e.g. '[####------] 40%'. Clamped 0..100."""
+    percent = max(0.0, min(100.0, percent))
+    filled = round(width * percent / 100)
+    bar = "█" * filled + "░" * (width - filled)
+    return f"[{color}]{bar}[/] {percent:.0f}%"
+
+
 class DismissableScreen(Screen):
     """Screen base providing 'Escape to go back' via dismiss().
 

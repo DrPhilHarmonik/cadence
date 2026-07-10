@@ -10,22 +10,51 @@ from textual.widgets import Header, Footer, Static
 from textual.containers import Container
 from textual.screen import Screen
 
+import fasting
+import models
 from screens.common import PALETTE, ACCENT
 
-# (domain key, heading, placeholder body) — order defines the grid layout.
+# (domain key, heading) — order defines the grid layout. Bodies are computed
+# live by _card_body().
 CARDS = [
-    ("fasting", "Fasting", "No active fast"),
-    ("alcohol", "Alcohol", "This week: --"),
-    ("tasks", "Tasks", "Nothing due"),
-    ("calendar", "Agenda", "Not synced"),
-    ("journal", "Journal", "No recent entries"),
-    ("settings", "Settings", "Goals & sync"),
+    ("fasting", "Fasting"),
+    ("alcohol", "Alcohol"),
+    ("tasks", "Tasks"),
+    ("calendar", "Agenda"),
+    ("journal", "Journal"),
+    ("settings", "Settings"),
 ]
+
+
+def _fasting_body() -> str:
+    active = fasting.active_fast()
+    streak = fasting.current_streak()
+    if active is None:
+        return f"No active fast\n[dim]Streak: {streak}d[/]"
+    status = fasting.fast_status(active)
+    elapsed = models.fmt_duration(status["elapsed_seconds"])
+    if status["complete"]:
+        second = f"[{PALETTE['tasks']}]target reached[/]"
+    else:
+        second = f"{models.fmt_duration(status['remaining_seconds'])} left"
+    return f"{active['protocol']}  {elapsed}\n{second}  ·  {status['percent']:.0f}%"
+
+
+def _card_body(key: str) -> str:
+    if key == "fasting":
+        return _fasting_body()
+    return {
+        "alcohol": "This week: --",
+        "tasks": "Nothing due",
+        "calendar": "Not synced",
+        "journal": "No recent entries",
+        "settings": "Goals & sync",
+    }[key]
 
 
 class Dashboard(Screen):
     BINDINGS = [
-        Binding("f", "noop", "Fasting"),
+        Binding("f", "fasting", "Fasting"),
         Binding("a", "noop", "Alcohol"),
         Binding("t", "noop", "Tasks"),
         Binding("c", "noop", "Calendar"),
@@ -54,10 +83,10 @@ class Dashboard(Screen):
         cards = self.query_one("#cards", Container)
         await cards.remove_children()
         widgets = []
-        for key, heading, body in CARDS:
+        for key, heading in CARDS:
             color = PALETTE[key]
             widget = Static(
-                f"[bold {color}]{heading}[/]\n{body}",
+                f"[bold {color}]{heading}[/]\n{_card_body(key)}",
                 id=f"card-{key}",
                 classes="card",
             )
@@ -65,6 +94,10 @@ class Dashboard(Screen):
         await cards.mount(*widgets)
         for widget in widgets:
             widget.styles.border = ("solid", PALETTE[widget.id[5:]])
+
+    def action_fasting(self) -> None:
+        from screens.fasting import FastingScreen
+        self.app.push_screen(FastingScreen())
 
     def action_noop(self) -> None:
         """Placeholder until detail screens land in later phases."""

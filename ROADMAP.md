@@ -12,11 +12,12 @@ change, a TUI visual pass (see CLAUDE.md). Commit per phase.
   helper. Symlinked `~/.local/bin/cadence`.
 - Tests: DB/settings, model helpers, dashboard boot. **8/8 passing.**
 
-## Phase 2 — Intermittent fasting
+## Phase 2 — Intermittent fasting ✅
 
 - `fasting.py`: start/stop a fast, elapsed/remaining vs target, protocol
   presets (16:8 / 18:6 / 20:4 / OMAD / custom), completion %, day streak.
-- Fasting screen with a live-updating timer; dashboard fast card.
+- Fasting screen with a live-updating 1s timer + history table; live
+  dashboard fast card. **17/17 passing.**
 
 ## Phase 3 — Alcohol moderation
 

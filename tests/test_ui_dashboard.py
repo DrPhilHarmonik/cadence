@@ -13,7 +13,7 @@ def test_dashboard_boots_and_shows_cards(monkeypatch, tmp_path):
         app = CadenceApp()
         async with app.run_test(size=(120, 40)) as pilot:
             await pilot.pause()
-            for key, _heading, _body in CARDS:
+            for key, _heading in CARDS:
                 assert app.screen.query_one(f"#card-{key}")
 
     asyncio.run(scenario())
