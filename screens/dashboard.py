@@ -150,6 +150,19 @@ class Dashboard(Screen):
         for widget in widgets:
             widget.styles.border = ("solid", PALETTE[widget.id[5:]])
 
+    def on_click(self, event) -> None:
+        """Route a click on a dashboard card to its screen, so the app is
+        usable by mouse as well as the keyboard bindings."""
+        widget = getattr(event, "widget", None)
+        while widget is not None:
+            widget_id = getattr(widget, "id", None) or ""
+            if widget_id.startswith("card-"):
+                action = getattr(self, f"action_{widget_id[len('card-'):]}", None)
+                if action:
+                    action()
+                return
+            widget = widget.parent
+
     def action_fasting(self) -> None:
         from screens.fasting import FastingScreen
         self.app.push_screen(FastingScreen())

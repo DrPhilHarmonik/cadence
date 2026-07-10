@@ -61,6 +61,10 @@ Label {
     content-align: left top;
 }
 
+.card:hover {
+    background: #1f2b4d;
+}
+
 /* ---- Detail screens ---- */
 #fasting,
 #alcohol,
