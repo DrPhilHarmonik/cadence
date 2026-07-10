@@ -33,11 +33,13 @@ change, a TUI visual pass (see CLAUDE.md). Commit per phase.
 - Tasks screen (add + row actions: complete/reopen/cancel/delete, show-done
   toggle, overdue highlighting); dashboard "due today" card. **34/34 passing.**
 
-## Phase 5 — jrnl integration
+## Phase 5 — jrnl integration ✅
 
-- `journal.py`: write habit events to `jrnl` (tagged), read recent entries
-  via `jrnl --format json`. Wire fast-break / drink-log / task-complete to
-  log automatically; journal card on the dashboard.
+- `journal.py`: write tagged habit events to `jrnl` (`@cadence` + domain tag),
+  read recent entries via `jrnl --format json` (validated against jrnl
+  v4.2.1). Auto-logs fast-break / drink-log / task-complete (settings
+  toggle `journal_autolog`); Journal screen + dashboard card. Tests globally
+  block real jrnl writes via `CADENCE_JOURNAL_DISABLED`. **42/42 passing.**
 
 ## Phase 6 — Google Calendar sync
 

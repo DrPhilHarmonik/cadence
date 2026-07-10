@@ -5,6 +5,7 @@ from textual.widgets import Header, Footer, Static, Button, Select, Input, DataT
 from textual.containers import Container, Horizontal
 
 import alcohol
+import journal
 import models
 from screens.common import DismissableScreen, PALETTE, text_bar
 
@@ -87,11 +88,16 @@ class AlcoholScreen(DismissableScreen):
                 self._set_msg("[red]Units must be a number.[/]")
                 return
         try:
-            alcohol.log_drink(kind, custom_units=custom_units)
+            drink_id = alcohol.log_drink(kind, custom_units=custom_units)
         except ValueError as exc:
             self._set_msg(f"[red]{exc}[/]")
             return
-        self._set_msg(f"[{PALETTE['tasks']}]Logged {kind}.[/]")
+        msg = f"[{PALETTE['tasks']}]Logged {kind}.[/]"
+        if journal.autolog_enabled():
+            drink = next((d for d in alcohol.list_drinks(limit=1) if d["id"] == drink_id), None)
+            if drink and journal.log_drink(drink)["written"]:
+                msg += " [dim](journaled)[/]"
+        self._set_msg(msg)
         self.refresh_summary()
         self.refresh_history()
 

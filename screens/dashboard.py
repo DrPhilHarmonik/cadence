@@ -13,6 +13,7 @@ from textual.screen import Screen
 import fasting
 import alcohol
 import tasks as tasks_mod
+import journal
 import models
 from screens.common import PALETTE, ACCENT
 
@@ -65,6 +66,16 @@ def _tasks_body() -> str:
     return f"[{PALETTE['alcohol']}]{len(due)} due today{more}[/]\n{top}"
 
 
+def _journal_body() -> str:
+    entries = journal.read_recent(days=7, limit=5)
+    if not entries:
+        return "No recent entries\n[dim]press j[/]"
+    last = entries[0]["title"]
+    if len(last) > 22:
+        last = last[:21] + "…"
+    return f"{len(entries)} in last 7d\n{last}"
+
+
 def _card_body(key: str) -> str:
     if key == "fasting":
         return _fasting_body()
@@ -72,9 +83,10 @@ def _card_body(key: str) -> str:
         return _alcohol_body()
     if key == "tasks":
         return _tasks_body()
+    if key == "journal":
+        return _journal_body()
     return {
         "calendar": "Not synced",
-        "journal": "No recent entries",
         "settings": "Goals & sync",
     }[key]
 
@@ -85,6 +97,7 @@ class Dashboard(Screen):
         Binding("a", "alcohol", "Alcohol"),
         Binding("t", "tasks", "Tasks"),
         Binding("c", "noop", "Calendar"),
+        Binding("j", "journal", "Journal"),
         Binding("s", "noop", "Settings"),
     ]
 
@@ -133,6 +146,10 @@ class Dashboard(Screen):
     def action_tasks(self) -> None:
         from screens.tasks import TasksScreen
         self.app.push_screen(TasksScreen())
+
+    def action_journal(self) -> None:
+        from screens.journal import JournalScreen
+        self.app.push_screen(JournalScreen())
 
     def action_noop(self) -> None:
         """Placeholder until detail screens land in later phases."""

@@ -27,4 +27,5 @@ DEFAULT_SETTINGS = {
     "weekly_alcohol_cap": "7",        # standard drinks per rolling 7 days
     "sync_window_days": "30",         # how far ahead to pull calendar events
     "primary_calendar_id": "primary", # calendar to push fasts/tasks into
+    "journal_autolog": "1",           # auto-write habit events to jrnl ("1"/"0")
 }

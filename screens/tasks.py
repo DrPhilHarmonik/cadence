@@ -9,6 +9,7 @@ from textual.widgets import Header, Footer, Static, Button, Select, Input, DataT
 from textual.containers import Container, Horizontal
 
 import tasks as tasks_mod
+import journal
 import models
 from screens.common import DismissableScreen, PALETTE
 
@@ -135,7 +136,18 @@ class TasksScreen(DismissableScreen):
         self.refresh_table()
 
     def action_complete(self) -> None:
-        self._act_on_selected(tasks_mod.complete_task, f"[{COLOR}]Completed.[/]")
+        task_id = self._selected_id()
+        if task_id is None:
+            self._set_msg("[red]Select a task first.[/]")
+            return
+        tasks_mod.complete_task(task_id)
+        msg = f"[{COLOR}]Completed.[/]"
+        if journal.autolog_enabled():
+            task = tasks_mod.get_task(task_id)
+            if task and journal.log_task_done(task)["written"]:
+                msg += " [dim](journaled)[/]"
+        self._set_msg(msg)
+        self.refresh_table()
 
     def action_reopen(self) -> None:
         self._act_on_selected(tasks_mod.reopen_task, "Reopened.")

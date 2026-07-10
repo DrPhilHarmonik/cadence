@@ -64,7 +64,8 @@ Label {
 /* ---- Detail screens ---- */
 #fasting,
 #alcohol,
-#tasks {
+#tasks,
+#journal {
     padding: 1 3;
     height: 1fr;
 }
@@ -73,15 +74,22 @@ Label {
 #fast-history-title,
 #alc-title,
 #alc-history-title,
-#task-title {
+#task-title,
+#jrnl-title {
     text-style: bold;
     margin: 1 0 0 0;
 }
 
-#task-table {
+#task-table,
+#jrnl-table {
     height: 1fr;
     background: #16213e;
     border: solid #0f3460;
+}
+
+#jrnl-status-msg {
+    min-height: 1;
+    margin: 1 0;
 }
 
 #new-title {

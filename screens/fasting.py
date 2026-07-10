@@ -9,6 +9,7 @@ from textual.widgets import Header, Footer, Static, Button, Select, Input, DataT
 from textual.containers import Container, Horizontal
 
 import fasting
+import journal
 import models
 from screens.common import DismissableScreen, PALETTE, text_bar
 
@@ -125,10 +126,15 @@ class FastingScreen(DismissableScreen):
             self._set_msg("[red]No active fast to end.[/]")
             return
         status = fasting.fast_status(ended)
-        self._set_msg(
+        msg = (
             f"[{PALETTE['tasks']}]Fast ended[/] after "
             f"{models.fmt_duration(status['elapsed_seconds'])}."
         )
+        if journal.autolog_enabled():
+            result = journal.log_fast_break(ended, status)
+            if result["written"]:
+                msg += " [dim](journaled)[/]"
+        self._set_msg(msg)
         self.refresh_summary()
         self.refresh_history()
 
