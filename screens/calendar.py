@@ -80,7 +80,9 @@ class CalendarScreen(DismissableScreen):
             self.query_one("#cal-status-msg", Static).update(f"[red]{exc}[/]")
             return
         except Exception as exc:  # network / auth / API errors are non-fatal here
-            self.query_one("#cal-status-msg", Static).update(f"[red]Sync failed: {exc}[/]")
+            self.query_one("#cal-status-msg", Static).update(
+                f"[red]Sync failed: {gcal.explain_api_error(exc)}[/]"
+            )
             return
         self.query_one("#cal-status-msg", Static).update(
             f"[{PALETTE['tasks']}]Synced {count} event(s).[/]"

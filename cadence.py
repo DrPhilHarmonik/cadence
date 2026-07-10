@@ -55,6 +55,9 @@ def run_cli(args: argparse.Namespace) -> int:
         except (RuntimeError, FileNotFoundError) as exc:
             print(exc, file=sys.stderr)
             return 1
+        except Exception as exc:  # Google API / network errors -> clean message
+            print(f"Sync failed: {gcal.explain_api_error(exc)}", file=sys.stderr)
+            return 1
         print(f"Synced {count} event(s).")
         return 0
 

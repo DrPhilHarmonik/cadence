@@ -159,3 +159,24 @@ def test_push_fast_builds_timed_body_and_stores_id(store):
     assert "dateTime" in body["start"] and "dateTime" in body["end"]
     # id persisted back onto the fast row
     assert fasting.list_fasts(limit=1)[0]["gcal_event_id"] == event["id"]
+
+
+def test_explain_api_error_recognizes_api_not_enabled():
+    from googleapiclient.errors import HttpError
+
+    class _Resp:
+        status = 403
+        reason = "Forbidden"
+
+    content = (
+        b'{"error": {"code": 403, "message": "Google Calendar API has not been used...",'
+        b' "errors": [{"reason": "accessNotConfigured", "domain": "usageLimits"}]}}'
+    )
+    err = HttpError(_Resp(), content)
+    msg = gcal.explain_api_error(err)
+    assert "isn't enabled" in msg
+    assert "calendar-json.googleapis.com" in msg
+
+
+def test_explain_api_error_passthrough_for_non_http():
+    assert gcal.explain_api_error(ValueError("boom")) == "boom"

@@ -9,12 +9,44 @@ The pull/push functions accept an optional `service` (a googleapiclient
 Calendar resource). When omitted they build a real one; tests inject a fake,
 so all the caching and event-body logic is exercised without any network.
 """
+import json
 from datetime import datetime, timedelta, timezone
 
 import db
 import models
 import config
 import tasks as tasks_mod
+
+
+def explain_api_error(exc: Exception) -> str:
+    """Turn a Google API error into a short, actionable message. Recognizes the
+    common 'API not enabled' case and points at the enable page."""
+    try:
+        from googleapiclient.errors import HttpError
+    except ImportError:
+        return str(exc)
+    if not isinstance(exc, HttpError):
+        return str(exc)
+    status = getattr(exc, "status_code", None) or getattr(getattr(exc, "resp", None), "status", "")
+    message, reason = str(exc), ""
+    try:
+        data = json.loads(exc.content.decode())
+        error = data.get("error", {})
+        message = error.get("message", message)
+        errors = error.get("errors") or []
+        if errors:
+            reason = errors[0].get("reason", "")
+    except (ValueError, AttributeError):
+        pass
+    if reason == "accessNotConfigured":
+        return (
+            "the Google Calendar API isn't enabled for this project. Enable it at "
+            "https://console.cloud.google.com/apis/library/calendar-json.googleapis.com "
+            "then retry (it can take a minute to propagate)."
+        )
+    if status in (401, 403) and reason in ("authError", "unauthorized"):
+        return "authorization expired or was revoked. Run `cadence auth` again."
+    return f"{status} {reason}: {message}".strip(": ").strip()
 
 
 # --- Auth ---
