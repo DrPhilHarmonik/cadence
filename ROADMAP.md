@@ -1,0 +1,47 @@
+# Cadence — Roadmap
+
+Phased build. Each phase ends with a green `pytest` run and, for any screen
+change, a TUI visual pass (see CLAUDE.md). Commit per phase.
+
+## Phase 1 — Scaffold ✅
+
+- Project skeleton: `db.py` (schema for fasts / drinks / tasks / cal_events /
+  settings + settings CRUD), `config.py`, `models.py`, `cadence.py` entry,
+  `CadenceApp` + placeholder Dashboard, `cadence.tcss`.
+- `requirements.txt`, `pyproject.toml`, root `conftest.py`, dev screenshot
+  helper. Symlinked `~/.local/bin/cadence`.
+- Tests: DB/settings, model helpers, dashboard boot. **8/8 passing.**
+
+## Phase 2 — Intermittent fasting
+
+- `fasting.py`: start/stop a fast, elapsed/remaining vs target, protocol
+  presets (16:8 / 18:6 / 20:4 / OMAD / custom), completion %, day streak.
+- Fasting screen with a live-updating timer; dashboard fast card.
+
+## Phase 3 — Alcohol moderation
+
+- `alcohol.py`: log drinks in standard-drink units, rolling 7-day total vs
+  weekly cap, dry-day streak, over/under-cap status.
+- Alcohol screen + quick log; dashboard alcohol card.
+
+## Phase 4 — Tasks
+
+- `tasks.py`: CRUD, due dates, priority, status (todo/done/cancelled).
+- Tasks screen (list / add / complete); dashboard "due today" card.
+
+## Phase 5 — jrnl integration
+
+- `journal.py`: write habit events to `jrnl` (tagged), read recent entries
+  via `jrnl --format json`. Wire fast-break / drink-log / task-complete to
+  log automatically; journal card on the dashboard.
+
+## Phase 6 — Google Calendar sync
+
+- `gcal.py`: OAuth (`cadence auth`), pull events into `cal_events`, push
+  fasts/tasks as events with id-based update/delete.
+- Calendar screen + merged dashboard agenda.
+
+## Phase 7 — Polish
+
+- Settings screen for goals; JSON backup/restore (`export.py`); optional
+  `daystart`/`dayend` hooks; full TUI visual pass across all screens.

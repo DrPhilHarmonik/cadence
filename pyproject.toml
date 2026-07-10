@@ -1,0 +1,15 @@
+[project]
+name = "cadence"
+version = "0.1.0"
+description = "CLI + TUI calendar / task / habit tracker with Google Calendar sync and jrnl integration"
+requires-python = ">=3.11"
+dependencies = [
+    "textual>=8.0.0",
+    "rich>=13.0.0",
+    "google-api-python-client>=2.0.0",
+    "google-auth-oauthlib>=1.0.0",
+    "google-auth>=2.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
