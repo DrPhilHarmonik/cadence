@@ -26,10 +26,12 @@ change, a TUI visual pass (see CLAUDE.md). Commit per phase.
 - Alcohol screen + inline log + history; live dashboard alcohol card.
   **25/25 passing.**
 
-## Phase 4 — Tasks
+## Phase 4 — Tasks ✅
 
-- `tasks.py`: CRUD, due dates, priority, status (todo/done/cancelled).
-- Tasks screen (list / add / complete); dashboard "due today" card.
+- `tasks.py`: CRUD, due dates, priority, status (todo/done/cancelled),
+  priority+due sorting, due-today/overdue query.
+- Tasks screen (add + row actions: complete/reopen/cancel/delete, show-done
+  toggle, overdue highlighting); dashboard "due today" card. **34/34 passing.**
 
 ## Phase 5 — jrnl integration
 

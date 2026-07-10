@@ -63,4 +63,5 @@ def test_dry_streak_zero_when_drank_today(store):
 def test_dry_streak_with_empty_history_is_bounded(store):
     now = datetime(2026, 7, 9, 20, 0, 0)
     streak = alcohol.dry_streak(now=now)
-    assert streak >= 1 and streak <= 401
+    assert streak == alcohol.DRY_STREAK_CAP
+    assert alcohol.dry_streak_label(now=now) == f"{alcohol.DRY_STREAK_CAP}+"

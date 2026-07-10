@@ -63,7 +63,8 @@ Label {
 
 /* ---- Detail screens ---- */
 #fasting,
-#alcohol {
+#alcohol,
+#tasks {
     padding: 1 3;
     height: 1fr;
 }
@@ -71,9 +72,24 @@ Label {
 #fast-title,
 #fast-history-title,
 #alc-title,
-#alc-history-title {
+#alc-history-title,
+#task-title {
     text-style: bold;
     margin: 1 0 0 0;
+}
+
+#task-table {
+    height: 1fr;
+    background: #16213e;
+    border: solid #0f3460;
+}
+
+#new-title {
+    width: 40;
+}
+
+#new-due {
+    width: 30;
 }
 
 #fast-summary {
@@ -91,7 +107,8 @@ Label {
 }
 
 #fast-status-msg,
-#alc-status-msg {
+#alc-status-msg,
+#task-status-msg {
     min-height: 1;
     margin: 1 0;
 }

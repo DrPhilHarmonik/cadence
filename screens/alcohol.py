@@ -50,7 +50,7 @@ class AlcoholScreen(DismissableScreen):
 
     def refresh_summary(self) -> None:
         status = alcohol.weekly_status()
-        streak = alcohol.dry_streak()
+        streak = alcohol.dry_streak_label()
         bar = text_bar(status["percent"], color=COLOR)
         if status["over"]:
             standing = f"[b {PALETTE['alcohol']}]Over cap[/] by {abs(status['remaining']):g}"

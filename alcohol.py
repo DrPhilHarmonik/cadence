@@ -25,6 +25,9 @@ DRINK_PRESETS: list[tuple[str, float | None]] = [
 PRESET_UNITS = {label: units for label, units in DRINK_PRESETS if units is not None}
 DEFAULT_KIND = "Beer (12oz)"
 ROLLING_DAYS = 7
+# Cap the dry-day count so a brand-new store (no drinks ever logged) reports a
+# bounded "365+" rather than an unbounded walk back through empty history.
+DRY_STREAK_CAP = 365
 
 
 def _now(now: datetime | None) -> datetime:
@@ -120,10 +123,13 @@ def dry_streak(now: datetime | None = None) -> int:
     drink_dates = _drink_dates(now=now)
     streak = 0
     day = today
-    while day not in drink_dates:
+    while day not in drink_dates and streak < DRY_STREAK_CAP:
         streak += 1
         day -= timedelta(days=1)
-        # Guard against an unbounded loop on an empty history.
-        if streak > 400:
-            break
     return streak
+
+
+def dry_streak_label(now: datetime | None = None) -> str:
+    """Dry streak as a display string; the capped value shows as e.g. '365+'."""
+    streak = dry_streak(now=now)
+    return f"{streak}+" if streak >= DRY_STREAK_CAP else str(streak)

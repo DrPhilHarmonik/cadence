@@ -12,6 +12,7 @@ from textual.screen import Screen
 
 import fasting
 import alcohol
+import tasks as tasks_mod
 import models
 from screens.common import PALETTE, ACCENT
 
@@ -43,7 +44,7 @@ def _fasting_body() -> str:
 
 def _alcohol_body() -> str:
     status = alcohol.weekly_status()
-    streak = alcohol.dry_streak()
+    streak = alcohol.dry_streak_label()
     standing = "over cap" if status["over"] else f"{status['remaining']:g} left"
     color = PALETTE["alcohol"] if status["over"] else PALETTE["tasks"]
     return (
@@ -52,13 +53,26 @@ def _alcohol_body() -> str:
     )
 
 
+def _tasks_body() -> str:
+    due = tasks_mod.due_today()
+    open_count = len(tasks_mod.list_tasks(status="todo"))
+    if not due:
+        return f"Nothing due today\n[dim]{open_count} open[/]"
+    top = due[0]["title"]
+    if len(top) > 22:
+        top = top[:21] + "…"
+    more = f" (+{len(due) - 1})" if len(due) > 1 else ""
+    return f"[{PALETTE['alcohol']}]{len(due)} due today{more}[/]\n{top}"
+
+
 def _card_body(key: str) -> str:
     if key == "fasting":
         return _fasting_body()
     if key == "alcohol":
         return _alcohol_body()
+    if key == "tasks":
+        return _tasks_body()
     return {
-        "tasks": "Nothing due",
         "calendar": "Not synced",
         "journal": "No recent entries",
         "settings": "Goals & sync",
@@ -69,7 +83,7 @@ class Dashboard(Screen):
     BINDINGS = [
         Binding("f", "fasting", "Fasting"),
         Binding("a", "alcohol", "Alcohol"),
-        Binding("t", "noop", "Tasks"),
+        Binding("t", "tasks", "Tasks"),
         Binding("c", "noop", "Calendar"),
         Binding("s", "noop", "Settings"),
     ]
@@ -115,6 +129,10 @@ class Dashboard(Screen):
     def action_alcohol(self) -> None:
         from screens.alcohol import AlcoholScreen
         self.app.push_screen(AlcoholScreen())
+
+    def action_tasks(self) -> None:
+        from screens.tasks import TasksScreen
+        self.app.push_screen(TasksScreen())
 
     def action_noop(self) -> None:
         """Placeholder until detail screens land in later phases."""
