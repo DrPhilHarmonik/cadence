@@ -66,9 +66,36 @@ Label {
 #alcohol,
 #tasks,
 #journal,
-#calendar {
+#calendar,
+#settings {
     padding: 1 3;
     height: 1fr;
+}
+
+#set-title {
+    text-style: bold;
+    margin: 1 0 1 0;
+}
+
+.set-row {
+    height: auto;
+    align: left middle;
+    margin-bottom: 1;
+}
+
+.set-row Label {
+    width: 30;
+    content-align: left middle;
+    height: 3;
+}
+
+.set-row Input {
+    width: 40;
+}
+
+#set-status-msg {
+    min-height: 1;
+    margin: 1 0;
 }
 
 #fast-title,

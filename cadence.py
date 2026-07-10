@@ -21,6 +21,12 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("auth", help="Authorize Google Calendar (opens a browser once)")
     sync = sub.add_parser("sync", help="Pull upcoming Google Calendar events into the local cache")
     sync.add_argument("--days", type=int, default=None, help="Sync window in days")
+    backup = sub.add_parser("backup", help="Write a full JSON backup of the store")
+    backup.add_argument("path", help="Destination .json file")
+    restore = sub.add_parser("restore", help="Restore the store from a JSON backup")
+    restore.add_argument("path", help="Backup .json file to load")
+    restore.add_argument("--merge", action="store_true",
+                         help="Merge into existing data instead of replacing it")
     return parser
 
 
@@ -50,6 +56,25 @@ def run_cli(args: argparse.Namespace) -> int:
             print(exc, file=sys.stderr)
             return 1
         print(f"Synced {count} event(s).")
+        return 0
+
+    if args.command == "backup":
+        import export
+        db.init_db()
+        total = export.export_backup(args.path)
+        print(f"Backed up {total} row(s) to {args.path}")
+        return 0
+
+    if args.command == "restore":
+        import export
+        db.init_db()
+        try:
+            counts = export.import_backup(args.path, replace=not args.merge)
+        except (OSError, ValueError) as exc:
+            print(f"Restore failed: {exc}", file=sys.stderr)
+            return 1
+        summary = ", ".join(f"{table}: {n}" for table, n in counts.items())
+        print(f"Restored ({summary})")
         return 0
 
     print(f"Unknown command: {args.command}", file=sys.stderr)

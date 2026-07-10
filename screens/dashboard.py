@@ -113,7 +113,7 @@ class Dashboard(Screen):
         Binding("t", "tasks", "Tasks"),
         Binding("c", "calendar", "Calendar"),
         Binding("j", "journal", "Journal"),
-        Binding("s", "noop", "Settings"),
+        Binding("s", "settings", "Settings"),
     ]
 
     def compose(self) -> ComposeResult:
@@ -170,6 +170,6 @@ class Dashboard(Screen):
         from screens.calendar import CalendarScreen
         self.app.push_screen(CalendarScreen())
 
-    def action_noop(self) -> None:
-        """Placeholder until detail screens land in later phases."""
-        self.app.bell()
+    def action_settings(self) -> None:
+        from screens.settings import SettingsScreen
+        self.app.push_screen(SettingsScreen())

@@ -27,12 +27,40 @@ ln -s "$PWD/cadence.py" ~/.local/bin/cadence   # already done on this machine
 ## Usage
 
 ```sh
-cadence          # launch the TUI
+cadence                    # launch the TUI (dashboard)
+cadence auth               # authorize Google Calendar (browser, one time)
+cadence sync [--days N]    # pull upcoming calendar events into the cache
+cadence backup out.json    # full JSON backup of the store
+cadence restore out.json   # restore (add --merge to keep existing rows)
 ```
 
-Data lives in `~/.config/cadence/cadence.db`. Google Calendar needs a one-time
-setup (Phase 6): drop a Desktop OAuth client `credentials.json` in
-`~/.config/cadence/`, then run `cadence auth`.
+Inside the TUI, the dashboard keys jump to each area: `f` fasting, `a` alcohol,
+`t` tasks, `c` calendar, `j` journal, `s` settings. Data lives in
+`~/.config/cadence/cadence.db`.
+
+### Google Calendar setup (one time)
+
+1. In Google Cloud Console, create an OAuth **Desktop** client and download
+   its `credentials.json`.
+2. Put it at `~/.config/cadence/credentials.json`.
+3. Run `cadence auth` — a browser opens once; the token is cached and
+   refreshed automatically afterward.
+
+Everything except calendar sync works with no Google setup.
+
+### Shell integration (optional)
+
+Cadence writes habit events to `jrnl` automatically (toggle in Settings), so it
+already feeds your journal. To fold it into your existing `daystart` / `dayend`
+routines, add lines like:
+
+```sh
+# in daystart: pull the day's agenda
+cadence sync --days 1
+
+# in dayend: snapshot a backup next to your journal
+cadence backup "$HOME/.local/share/cadence/backup-$(date +%F).json"
+```
 
 ## Development
 

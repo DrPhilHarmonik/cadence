@@ -49,7 +49,9 @@ change, a TUI visual pass (see CLAUDE.md). Commit per phase.
 - `agenda()` merges cached events + due tasks; Calendar screen (sync / push /
   reload), `cadence sync` CLI, dashboard agenda card. **51/51 passing.**
 
-## Phase 7 — Polish
+## Phase 7 — Polish ✅
 
-- Settings screen for goals; JSON backup/restore (`export.py`); optional
-  `daystart`/`dayend` hooks; full TUI visual pass across all screens.
+- Settings screen for goals & sync (protocol, target, cap, window, calendar,
+  autolog toggle) with validation; JSON backup/restore (`export.py` +
+  `cadence backup`/`restore`); `daystart`/`dayend` hook docs in README (not
+  auto-applied); full TUI visual pass across all screens. **55/55 passing.**
