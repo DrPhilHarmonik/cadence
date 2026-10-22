@@ -64,5 +64,4 @@ cadence backup "$HOME/.local/share/cadence/backup-$(date +%F).json"
 
 ## Development
 
-`python -m pytest` runs the suite. See `CLAUDE.md` for conventions and the
-TUI visual-pass discipline, and `ROADMAP.md` for the phased build plan.
+`python -m pytest` runs the suite.
